@@ -4,7 +4,7 @@ Saha satış ekipleri için **Prize-Collecting Multi-Vehicle Routing Problem wit
 Windows (PC-MVRP-TW)** rota optimizasyon uygulaması. Streamlit + Google OR-Tools +
 folium harita. (Hacettepe Endüstri Mühendisliği bitirme projesi.)
 
-**Canlı demo:** _(Streamlit Cloud'a deploy edince linki buraya ekleyin)_
+
 
 ## Özellikler
 - Prize-collecting çok-araçlı rota optimizasyonu, zaman pencereleri, durum-bağımlı servis süreleri
