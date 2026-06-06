@@ -67,8 +67,271 @@ STATE_PATH = os.getenv(
     os.path.join(os.path.dirname(LOCAL_CSV_PATH) or ".", "field_state.json"),
 )
 
-st.set_page_config(page_title="Field Operations Center", layout="wide")
-st.title("🎯 Field Operations Center")
+st.set_page_config(page_title="Field Operations Center", page_icon="🎯", layout="wide")
+
+# ── PROFESYONEL TEMA: marka kimligi (CSS + baslik bari). UI cilasi;
+#    islevsellik degismez. Tema 'Logistics Command' (Navy/Amber).
+st.markdown("""<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Hide Streamlit chrome ---------- */
+[data-testid="stToolbar"] { display: none !important; }
+[data-testid="stDecoration"] { display: none !important; }
+#MainMenu { display: none !important; }
+footer { display: none !important; }
+[data-testid="stHeader"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 0 !important;
+}
+
+/* ---------- Base typography & canvas ---------- */
+html, body, [data-testid="stAppViewContainer"], [class*="css"] {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+[data-testid="stAppViewContainer"] {
+  background: linear-gradient(180deg, #F4F6F9 0%, #EEF2F8 100%);
+  color: #16223A;
+}
+[data-testid="stMain"] .block-container {
+  padding-top: 2.2rem;
+  padding-bottom: 3rem;
+  max-width: 1400px;
+}
+
+/* ---------- Headings ---------- */
+[data-testid="stMain"] h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1B2A4A;
+  font-size: 2.0rem;
+}
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+  font-weight: 700;
+  color: #1B2A4A;
+  letter-spacing: -0.01em;
+}
+[data-testid="stMain"] h4 {
+  font-weight: 600;
+  color: #24365C;
+}
+[data-testid="stMain"] h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #F2A516 0%, #E0871B 100%);
+}
+[data-testid="stMain"] a { color: #1B2A4A; font-weight: 600; }
+
+/* ---------- Sidebar (Control Panel) ---------- */
+[data-testid="stSidebar"] {
+  background: #FFFFFF;
+  border-right: 1px solid #E3E8F0;
+  box-shadow: 2px 0 16px rgba(27,42,74,0.04);
+}
+[data-testid="stSidebar"] [data-testid="stHeading"],
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+  color: #1B2A4A;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-testid="stSidebar"] [data-testid="stHeading"] {
+  border-bottom: 2px solid rgba(242,165,22,0.45);
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+}
+[data-testid="stSidebar"] hr {
+  border-color: #E3E8F0;
+  margin: 0.85rem 0;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+  border: 1px solid #E3E8F0;
+  border-radius: 10px;
+  background: #F8FAFC;
+}
+
+/* ---------- KPI metric cards ---------- */
+[data-testid="stMetric"] {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #E3E8F0;
+  border-left: 4px solid #F2A516;
+  border-radius: 12px;
+  padding: 16px 18px 14px 18px;
+  box-shadow: 0 2px 6px rgba(27,42,74,0.06), 0 1px 2px rgba(27,42,74,0.04);
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+[data-testid="stMetric"]:hover {
+  box-shadow: 0 6px 18px rgba(27,42,74,0.12);
+  transform: translateY(-1px);
+}
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5E6B85 !important;
+}
+[data-testid="stMetricValue"] {
+  font-weight: 800;
+  font-size: 1.85rem;
+  color: #1B2A4A;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+[data-testid="stMetricDelta"] { font-weight: 600; }
+
+/* ---------- Tabs ---------- */
+[data-baseweb="tab-list"] {
+  gap: 6px;
+  border-bottom: 1px solid #E3E8F0;
+  padding-bottom: 0;
+}
+[data-baseweb="tab-list"] button[role="tab"] {
+  font-weight: 600;
+  color: #5E6B85;
+  border-radius: 8px 8px 0 0;
+  padding: 9px 18px;
+  background: transparent;
+}
+[data-baseweb="tab-list"] button[role="tab"]:hover {
+  color: #1B2A4A;
+  background: rgba(27,42,74,0.04);
+}
+[data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] {
+  color: #1B2A4A;
+}
+[data-baseweb="tab-highlight"] {
+  background: #F2A516 !important;
+  height: 3px;
+}
+[data-baseweb="tab-border"] { background: transparent !important; }
+
+/* ---------- Buttons (base) ---------- */
+[data-testid="stButton"] > button,
+[data-testid="stDownloadButton"] > button {
+  font-weight: 600;
+  border-radius: 9px;
+  border: 1px solid #CBD4E2;
+  background: #FFFFFF;
+  color: #1B2A4A;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(27,42,74,0.05);
+}
+[data-testid="stButton"] > button:hover,
+[data-testid="stDownloadButton"] > button:hover {
+  border-color: #1B2A4A;
+  color: #1B2A4A;
+  box-shadow: 0 3px 8px rgba(27,42,74,0.12);
+}
+
+/* Primary (navy) buttons */
+[data-testid="stButton"] > button[kind="primary"],
+[data-testid="stDownloadButton"] > button[kind="primary"] {
+  background: linear-gradient(180deg, #24365C 0%, #1B2A4A 100%);
+  border: 1px solid #16223A;
+  color: #FFFFFF;
+}
+[data-testid="stButton"] > button[kind="primary"]:hover,
+[data-testid="stDownloadButton"] > button[kind="primary"]:hover {
+  background: linear-gradient(180deg, #2B4068 0%, #213355 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(27,42,74,0.28);
+}
+
+/* ---------- Semantic action accents (Streamlit mirrors the visible button label into aria-label) ---------- */
+/* SIGNED (✅) -> green */
+[data-testid="stButton"] > button[aria-label*="SIGNED"] {
+  border-color: #1E8E5A;
+  color: #15784A;
+  background: #F0FAF4;
+  box-shadow: inset 0 0 0 1px rgba(30,142,90,0.25), 0 1px 2px rgba(27,42,74,0.05);
+}
+[data-testid="stButton"] > button[aria-label*="SIGNED"]:hover {
+  background: #1E8E5A;
+  border-color: #1A7A4E;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(30,142,90,0.35);
+}
+
+/* WARM (🔥) -> amber/orange */
+[data-testid="stButton"] > button[aria-label*="WARM"] {
+  border-color: #E0871B;
+  color: #B86A0E;
+  background: #FFF7EC;
+  box-shadow: inset 0 0 0 1px rgba(224,135,27,0.28), 0 1px 2px rgba(27,42,74,0.05);
+}
+[data-testid="stButton"] > button[aria-label*="WARM"]:hover {
+  background: #E0871B;
+  border-color: #C9760F;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(224,135,27,0.35);
+}
+
+/* REJECTED (❌) -> red */
+[data-testid="stButton"] > button[aria-label*="REJECTED"] {
+  border-color: #D6453D;
+  color: #B5322B;
+  background: #FDF1F0;
+  box-shadow: inset 0 0 0 1px rgba(214,69,61,0.28), 0 1px 2px rgba(27,42,74,0.05);
+}
+[data-testid="stButton"] > button[aria-label*="REJECTED"]:hover {
+  background: #D6453D;
+  border-color: #BE352E;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(214,69,61,0.35);
+}
+
+/* ---------- Inputs / selects ---------- */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-baseweb="select"] > div,
+[data-baseweb="textarea"] textarea {
+  border-radius: 9px !important;
+  border-color: #CBD4E2 !important;
+}
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus,
+[data-baseweb="select"] > div:focus-within {
+  border-color: #F2A516 !important;
+  box-shadow: 0 0 0 2px rgba(242,165,22,0.25) !important;
+}
+
+/* ---------- Alerts ---------- */
+[data-testid="stAlert"] {
+  border-radius: 10px;
+  border-left-width: 4px;
+}
+
+/* ---------- Dataframes / tables ---------- */
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #E3E8F0;
+}
+
+/* ---------- Expanders ---------- */
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] {
+  border: 1px solid #E3E8F0;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+/* ---------- Dividers ---------- */
+[data-testid="stMain"] hr {
+  border-color: #E3E8F0;
+}
+</style>""", unsafe_allow_html=True)
+st.markdown("""<div style="display:flex;align-items:center;gap:16px;padding:18px 22px;margin:0 0 20px 0;background:linear-gradient(100deg,#1B2A4A 0%,#24365C 60%,#2B4068 100%);border-radius:14px;box-shadow:0 6px 20px rgba(27,42,74,0.22);border:1px solid rgba(242,165,22,0.25);"><div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;"><svg width="44" height="44" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#16223A"/><rect x="1" y="1" width="38" height="38" rx="9" stroke="#F2A516" stroke-width="2"/><path d="M20 8C15.58 8 12 11.46 12 15.73c0 5.2 6.62 12.5 7.3 13.23a1 1 0 0 0 1.4 0c.68-.73 7.3-8.03 7.3-13.23C28 11.46 24.42 8 20 8Z" fill="#F2A516"/><circle cx="20" cy="15.6" r="3.4" fill="#16223A"/><path d="M9 31.5h22" stroke="#F2A516" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 3.5"/></svg></div><div style="display:flex;flex-direction:column;line-height:1.2;"><span style="font-family:'Inter',-apple-system,'Segoe UI',sans-serif;font-size:1.45rem;font-weight:700;color:#FFFFFF;letter-spacing:-0.01em;">Field Operations Center</span><span style="font-family:'Inter',-apple-system,'Segoe UI',sans-serif;font-size:0.82rem;font-weight:500;color:#F2A516;letter-spacing:0.04em;text-transform:uppercase;margin-top:3px;">Route Optimization &amp; Field-Sales Decision Support</span></div></div>""", unsafe_allow_html=True)
 
 
 def _coerce(v):
