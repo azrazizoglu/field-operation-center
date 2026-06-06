@@ -1,0 +1,12 @@
+streamlit==1.55.0
+ortools==9.15.6755
+pandas==2.3.3
+numpy==2.4.4
+folium==0.20.0
+streamlit-folium
+geopy==2.4.1
+gspread==6.2.1
+google-auth-oauthlib
+python-dotenv
+requests
+plotly==6.8.0

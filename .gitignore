@@ -1,0 +1,6 @@
+field_state.json
+*.tmp
+key.json
+.env
+__pycache__/
+*.pyc
